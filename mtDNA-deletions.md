@@ -41,6 +41,11 @@ Overall, these images strongly implicate the `m.6073-13095` region as an mtDNA d
 
 ## Step 2. Process mtDNA sequencing data using mgatk (optional)
 
+```
+mgatk bcall -i barcode/pearson_bci.bam -o pearson_bci -n pearson_bci -c 4 \
+     -g rCRS -qc -bt CB -b barcode/pearson_barcodes.tsv 
+```
+
 ## Step 3. Genotype single cells with mgatk-del
 
 <br><br>
