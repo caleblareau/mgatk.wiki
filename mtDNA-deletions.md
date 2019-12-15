@@ -39,14 +39,26 @@ We can verify that the purported clips correspond to a loss of coverage in the p
 
 Overall, these images strongly implicate the `chrM:6073-13095` region as an mtDNA deletion in this sample. 
 
+<br>
+
 ## Step 2. Process mtDNA sequencing data using mgatk (optional)
+
+To quantify heteroplasmy in individual samples/cells for specific deletions, we utilize the `mgatk-del` module, which is shown in *Step 3*. The input that module is a folder of quality-controlled `.bam` files, where it is assumed that one cell is present in each `.bam` file, and we further recommend removing PCR duplicates. If your sample comes from a 10x mscATAC-seq run, we generate these files as an intermediate, which can be accessible using the regular `mgatk` execution (see here in the wiki for more information). Critically, one must throw the `-qc` or `--keep-qc-bams` flag to save these intermediate files as they are ordinary deleted in the standard execution. An example execution is shown below: 
 
 ```
 mgatk bcall -i barcode/pearson_bci.bam -o pearson_bci -n pearson_bci -c 4 \
      -g rCRS -qc -bt CB -b barcode/pearson_barcodes.tsv 
 ```
 
+In brief, this produces all of the standard output for an `mgatk` execution but further results in a folder (`pearson_bci/qc_bam`) that can be used as the input 
+
+For clarity, this step is optional as one may prepare `.bam` files in other workflows, but for genotyping with `mscATAC-seq` assay, we recommend executing the `mgatk` command similar to that shown above. 
+
+<br>
+
 ## Step 3. Genotype single cells with mgatk-del
+
+Finally, after the del
 
 ```
 mgatk-del -i pearson_bci/qc_bam -n mainDel -o pearson_bci -lc 6073 -rc 13095
