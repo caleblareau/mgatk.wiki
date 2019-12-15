@@ -37,7 +37,7 @@ We can verify that the purported clips correspond to a loss of coverage in the p
 
 ![coverage](https://user-images.githubusercontent.com/16229089/70869376-52812580-1f58-11ea-95ed-71e17819f7fa.png)
 
-Overall, these images strongly implicate the `m.6073-13095` region as an mtDNA deletion in this sample. 
+Overall, these images strongly implicate the `chrM:6073-13095` region as an mtDNA deletion in this sample. 
 
 ## Step 2. Process mtDNA sequencing data using mgatk (optional)
 
@@ -47,5 +47,42 @@ mgatk bcall -i barcode/pearson_bci.bam -o pearson_bci -n pearson_bci -c 4 \
 ```
 
 ## Step 3. Genotype single cells with mgatk-del
+
+```
+mgatk-del -i pearson_bci/qc_bam -n mainDel -o pearson_bci -lc 6073 -rc 13095
+```
+
+```
+cat pearson_bci/final/mainDel.deletion_heteroplasmy.tsv 
+cell_id	heteroplasmy	reads_del	reads_wt	reads_all	deletion
+CTAACTTAGAGCCACA-1	40.91	72	104	176	del6073-13095
+GCCTAGGCAGTTCGGC-1	45.83	66	78	144	del6073-13095
+CACCACTAGGAGGCGA-1	34.17	68	131	199	del6073-13095
+```
+
+We can also specify the quantification of multiple deletions by supplying multiple coordinates to the `-lc` and `-rc` flags like so:
+
+```
+mgatk-del -i pearson_bci/qc_bam -n wNonsense -o pearson_bci -lc 6073,6000 -rc 13095,14000
+```
+
+We can then examine the output:
+
+```
+cat pearson_bci/final/wNonsense.deletion_heteroplasmy.tsv 
+cell_id	heteroplasmy	reads_del	reads_wt	reads_all	deletion
+CTAACTTAGAGCCACA-1	40.91	72	104	176	del6073-13095
+CTAACTTAGAGCCACA-1	0	0	175	175	del6000-14000
+GCCTAGGCAGTTCGGC-1	45.83	66	78	144	del6073-13095
+GCCTAGGCAGTTCGGC-1	0	0	169	169	del6000-14000
+CACCACTAGGAGGCGA-1	34.17	68	131	199	del6073-13095
+CACCACTAGGAGGCGA-1	0	0	218	218	del6000-14000
+```
+
+Here, we verify that the heteroplasmy is identically zero for all cells for the `del6000-14000`, which is expected as these positions had no evidence of contributing to a deletion from the analyses upstream. We emphasize that the deletions are parsed from `-lc` and `-rc` such that the order of the arguments for both parameters correspond to one deletion (e.g. a chrM:6073-14000 deletion was not considered since 6073 was first in the `-lc` comma-separated string but 14000 was second in the `-rc` string). Thus, a parameterization of `-lc 6073,6073 -rc 13095,14000` would be required to compute both of the chrM:6073-13095 and chrM:6073-14000 heteroplasmies.  
+
+### Authors
+- Caleb Lareau
+- Jeffrey Verboon
 
 <br><br>
