@@ -58,11 +58,15 @@ For clarity, this step is optional as one may prepare `.bam` files in other work
 
 ## Step 3. Genotype single cells with mgatk-del
 
-Finally, after the del
+Finally, after the mtDNA deletions are identified (*step 1*) and the input files are pre-processed (*step 2*), we can execute `mgatk-del`. In brief, the tool requires an input (`-i`) of a folder of `.bam` files and the left (`-lc`) and right (`-rc`) coordinates of putative mtDNA deletions for quantification. For our example on this page, we recommend the following execution:
 
 ```
 mgatk-del -i pearson_bci/qc_bam -n mainDel -o pearson_bci -lc 6073 -rc 13095
 ```
+
+By specifying the output folder (`pearson_bci`) to be the same as what was declared in `step 2`, the `.deletion_heteroplasmy.tsv` file will be present in the `/final/` folder with the other genotyping files. We recommend this for convenience in organization, but the `-o` argument can be any output folder destination. 
+
+Here, `mgatk-del` produces only a single output file, which is shown here:
 
 ```
 cat pearson_bci/final/mainDel.deletion_heteroplasmy.tsv 
@@ -72,13 +76,16 @@ GCCTAGGCAGTTCGGC-1	45.83	66	78	144	del6073-13095
 CACCACTAGGAGGCGA-1	34.17	68	131	199	del6073-13095
 ```
 
+Each line shows a unique cell/deletion combination and includes all relevant information about the deletion heteroplasmy, including the number of reads supporting a "wild-type" allele and the number supporting a deletion allele. The heteroplasmy is defined as the ratio of `reads_del` to `reads_all` multiplied by `100%`. 
+
 We can also specify the quantification of multiple deletions by supplying multiple coordinates to the `-lc` and `-rc` flags like so:
 
 ```
-mgatk-del -i pearson_bci/qc_bam -n wNonsense -o pearson_bci -lc 6073,6000 -rc 13095,14000
+mgatk-del -i pearson_bci/qc_bam -n wNonsense -o pearson_bci \
+     -lc 6073,6000 -rc 13095,14000
 ```
 
-We can then examine the output:
+This is particularly useful for complex single-cell experiment settings or when evaluating many different potential deletions. We can then examine the output:
 
 ```
 cat pearson_bci/final/wNonsense.deletion_heteroplasmy.tsv 
@@ -90,6 +97,8 @@ GCCTAGGCAGTTCGGC-1	0	0	169	169	del6000-14000
 CACCACTAGGAGGCGA-1	34.17	68	131	199	del6073-13095
 CACCACTAGGAGGCGA-1	0	0	218	218	del6000-14000
 ```
+
+Again, we see that each line is a unique cell/deletion combination with all appropriate summary statistics. 
 
 Here, we verify that the heteroplasmy is identically zero for all cells for the `del6000-14000`, which is expected as these positions had no evidence of contributing to a deletion from the analyses upstream. We emphasize that the deletions are parsed from `-lc` and `-rc` such that the order of the arguments for both parameters correspond to one deletion (e.g. a chrM:6073-14000 deletion was not considered since 6073 was first in the `-lc` comma-separated string but 14000 was second in the `-rc` string). Thus, a parameterization of `-lc 6073,6073 -rc 13095,14000` would be required to compute both of the chrM:6073-13095 and chrM:6073-14000 heteroplasmies.  
 
