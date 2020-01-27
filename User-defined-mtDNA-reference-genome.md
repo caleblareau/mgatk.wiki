@@ -25,7 +25,7 @@ alignment tool, one can extract only the mitochondrial genome using the followin
 `chrM` (update your mitochondrial genome name accordingly-- other examples may be `MT`). For example:
 
 ```
-samtools faidx new_reference.fa chrM  >> new_reference_chrM.fasta
+samtools faidx new_reference.fa chrM > new_reference_chrM.fasta
 ```
 
 With the abridged `.fasta` file generated, one can supply it as the value to the 
