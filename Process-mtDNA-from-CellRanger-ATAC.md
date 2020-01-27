@@ -1,5 +1,7 @@
 # Downstream analyses from CellRanger-ATAC with mgatk
 
+_Caleb Lareau_
+
 ## Basic processing with CellRanger-ATAC
 
 Here's a basic call for preprocessing scATAC samples using CellRanger-ATAC--
