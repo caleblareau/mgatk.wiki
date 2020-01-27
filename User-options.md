@@ -11,7 +11,7 @@ mgatk --help
 That should reveal a screen that looks like this:
 
 ```
-Usage: mgatk [OPTIONS] [bcall|call|checksupport]
+Usage: mgatk [OPTIONS] [bcall|call|check|support]
 
   mgatk: a mitochondrial genome analysis toolkit.
 
