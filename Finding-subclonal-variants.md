@@ -16,5 +16,6 @@ wget https://gist.githubusercontent.com/caleblareau/baee9629b9bf4c8ada1a833174dd
 
 Note: this variant calling script was last updated on **25 January 2020**. 
 
+**Important:** this approach doesn't really work with droplet scRNA-seq since only one strand is being sequenced. Thus, the whole philosophy of strand concordance dissolves!! I don't know of the best way to _de novo_ find subclonal variants in droplet-based single-cell RNA-seq, and generally would advise against even trying... it's cost me more hours of pain than I care to admit! 
 
 <br><br>
