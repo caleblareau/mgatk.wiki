@@ -14,7 +14,7 @@ The core function for performing variant calling is available as a `source`-able
 wget https://gist.githubusercontent.com/caleblareau/baee9629b9bf4c8ada1a833174ddef3e/raw/7e280c170128404789e0e62a1e1ef0dce1bdb09b/variant_calling.R
 ```
 
-Note: this variant callingn script was last updated on **25 January 2020**. 
+Note: this variant calling script was last updated on **25 January 2020**. 
 
 
 <br><br>
