@@ -6,7 +6,7 @@ The pages off to the side describe documentation and workflows for 1) genotyping
 - [mgatk installation](https://github.com/caleblareau/mgatk/wiki/Installation)
 - [An overview of mgatk's modes](https://github.com/caleblareau/mgatk/wiki/Modes)
 - [Enhancing mtDNA coverage in one alignment](https://github.com/caleblareau/mgatk/wiki/Increasing-coverage-from-10x-processing)
-- [Process a 10x output folder directly](https://github.com/caleblareau/mgatk/wiki/Process-mtDNA-from-CellRanger-ATAC)
+- [Genotype single-cell data from a 10x run](https://github.com/caleblareau/mgatk/wiki/Process-mtDNA-from-CellRanger-ATAC)
 
 ## User configuration
 - [Supplying a custom mtDNA genome](https://github.com/caleblareau/mgatk/wiki/User-defined-mtDNA-reference-genome)
