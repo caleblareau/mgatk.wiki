@@ -41,4 +41,8 @@ we can get around this using the `--nsamples X` flag, where `X` is the number of
 samples to be porcessed in a given setting. As long as `X` is less than the max
 allowed by your OS, things should work without error. 
 
+The best work-around is to try using the `tenx` mode (assuming that your data
+can be reformatted in this way) with ~ 12 cores (`mgatk` produces the same # of intermediate
+files as there are cores available). 
+
 <br>
