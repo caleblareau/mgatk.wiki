@@ -49,4 +49,10 @@ touch -d "now" genome.fa.flat
 touch -d "now" genome.fa.gdx
 ```
 
+**Update:** in version 1.2.0 of CellRanger-ATAC, the ability to make a full custom reference
+genome is [now possible](https://support.10xgenomics.com/single-cell-atac/software/pipelines/latest/advanced/references). 
+Thus, a more natural way of generating this blacklist-compatible reference is to 1) generate the hard-masked `.fa` file and
+then 2) execute the `cellranger-atac mkref` command as suggested. 
+
+
 <br><br>
