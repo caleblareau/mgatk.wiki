@@ -11,9 +11,12 @@ Depending on how exactly you configure your CLI execution, one should expect to 
 **_refAllele.txt
 *.rds
 *.signac.rds
+*.variant_stats.tsv.gz
+*.cell_heteroplasmic_df.tsv.gz
+*.vmr_strand_plot.png
 ```
 
-In order, the `*{A,C,G,T}.txt.gz` files will be formatted as sparse matrices, indicating the position, cell, and then forward / reverse strand count abundances of that letter for that cell / position. These files enumerate all of the sequenced alleles for all cells in the mitochondrial DNA and are the minimal units to be utilized from `mgatk`. 
+In order, the `*{A,C,G,T}.txt.gz` files will be formatted as sparse matrices, indicating the position, cell, and then forward / reverse strand count abundances of that letter for that cell / position. These files enumerate all of the sequenced alleles for all cells in the mitochondrial DNA and are the minimal units to be utilized from `mgatk`. After mitochondrial genotypes for each cell is determined, mgatk calls variants and computes some useful statistics for each variant, which are organized in `*.variant_stats.tsv.gz`. For variants confidently detected in at least three cells, heteroplasmic ratio is computed for all cells passing minimum mean per mitochondrial base coverage threshold (default 10) and organized in `*.cell_heteroplasmic_df.tsv.gz`, where rows are cells, columns are variants, and entries are heteroplasmic ratios. Also the strand correlation of these variants are plotted against their variance mean ratio in `*.vmr_strand_plot.png`, with recommended thresholds presented as dashed lines. These thresholds work well for most datasets and we recommend considering only variants that pass these thresholds for downstream analysis.
 
 For convenience, the tool also emits a mean per cell depth in the `*.depthTable.txt` file. The is computed as the (total bases accounted for) / (length of mtDNA contig). Additionally, the `*.coverage.txt.gz` provides a sparse matrix representation of the per-cell, per-position coverage. 
 
