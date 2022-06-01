@@ -24,11 +24,20 @@ mgatk --version
 
 
 ## PEP 517 Error
+
+```
+Building wheels for collected packages: numpy, pandas, pyyaml, datrie, pyrsistent
+Building wheel for XXXXX (PEP 517) ... error
+ERROR: Command errored out with exit status 1
+...
+```
+
+This error results from using an old version of `pip`. We [recommend upgrading `pip`](https://stackoverflow.com/questions/61365790/error-could-not-build-wheels-for-scipy-which-use-pep-517-and-cannot-be-installe):
+
 ```
 pip3 install --upgrade pip
 ```
 
-This error results from using an old version of `pip`. We [recommend upgrading `pip`](https://stackoverflow.com/questions/61365790/error-could-not-build-wheels-for-scipy-which-use-pep-517-and-cannot-be-installe)
 
 <br>
 
