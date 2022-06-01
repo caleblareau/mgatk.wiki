@@ -20,7 +20,19 @@ This should be all that you need. To verify:
 mgatk --version
 ```
 
-## Additional requirements for native execution
+# Common error messages in installation
+
+
+## PEP 517 Error
+```
+pip3 install --upgrade pip
+```
+
+This error results from using an old version of `pip`. We [recommend upgrading `pip`](https://stackoverflow.com/questions/61365790/error-could-not-build-wheels-for-scipy-which-use-pep-517-and-cannot-be-installe)
+
+<br>
+
+# Additional requirements for native execution
 
 In addition the python `mgatk` package, the following `R` packages `GenomicRanges`, `data.table`, `SummarizedExperiment`, and `Matrix`. **Note:** if you specify the flag `--skip-R`, you can avoid the internal `R` execution but will have plain text enumerations of the mitochondrial genetic data. 
 
