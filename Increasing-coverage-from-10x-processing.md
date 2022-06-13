@@ -49,10 +49,30 @@ touch -d "now" genome.fa.flat
 touch -d "now" genome.fa.gdx
 ```
 
-**Update:** in version 1.2.0 of CellRanger-ATAC, the ability to make a full custom reference
-genome is [now possible](https://support.10xgenomics.com/single-cell-atac/software/pipelines/latest/advanced/references). 
+**Update:** in version 1.2.0+ of CellRanger-ATAC, the ability to make a full custom reference
+genome is [possible](https://support.10xgenomics.com/single-cell-atac/software/pipelines/latest/advanced/references). 
 Thus, a more natural way of generating this blacklist-compatible reference is to 1) generate the hard-masked `.fa` file and
 then 2) execute the `cellranger-atac mkref` command as suggested. 
 
+To do this, format the `GRCh38_mask.config` with a path to the hard masked .fasta file (from the output of `bedtools maskfasta`) as shown below:
+
+```
+{
+    organism: "human" # same as before
+    genome: ["GRCh38"] # same as before
+    input_fasta: ["/path/to/hardmasked_GRCh38/assembly_hardmask.fa"] # updated from bedtools maskfasta with masked regions
+    input_gtf: ["/path/to/gencode/annotation.gtf"] # same as before
+    non_nuclear_contigs: ["chrM"] # same as before
+    input_motifs: "/path/to/jaspar/motifs.pfm" # same as before
+}
+```
+
+This `json` formatted file coordinates all key components needed to build a reference. Then, with version 1.2.0+ of CellRanger-ATAC, run:
+
+```
+cellranger-atac mkref --config=GRCh38_mask.config
+```
+
+to generate the full reference path.  
 
 <br><br>
