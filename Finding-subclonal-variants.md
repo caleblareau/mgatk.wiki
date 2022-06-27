@@ -11,7 +11,7 @@ The Seurat/[Signac packages](https://satijalab.org/signac/articles/mito.html) pr
 
 ## Automatic variant calling in mgatk
 
-As of version 0.6.0, we've implemented 
+As of version 0.6.0, we've implemented automated sub-clonal variant calling into the standard execution for the `mgatk tenx` mode, which should be the go-to for mtscATAC-seq libraries (noting that this mode of variant calling isn't applicable for scRNA-derived libraries; see note below). 
 
 A plot of stand correlation and variance-mean ratio is the most informative to identify informative mtDNA variants and is reported in the “.vmr_strand_plot.png” plot as part of the default output. Specifically, the x-axis represents the Pearson correlation between a variant's forward and reverse strand read counts across cells. This metric effectively separates low quality variants from high quality ones based on the overall concordance of heteroplasmy between strands. Overall, we expect to identify a pattern of substitutions where some variants are more common than others (specifically transitions rather than transversions). This variant signature plot can be [generated rapidly](https://github.com/caleblareau/mtscatac_protocol/blob/main/reproduce-fig6/code/06f_mutations.R) from the “.variant_stats.tsv.gz” and "refAllele.txt" files returned in the mgatk output. 
 
