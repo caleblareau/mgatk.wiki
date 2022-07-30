@@ -122,8 +122,32 @@ Again, we see that each line is a unique cell/deletion combination with all appr
 
 Here, we verify that the heteroplasmy is identically zero for all cells for the `del6000-14000`, which is expected as these positions had no evidence of contributing to a deletion from the analyses upstream (we note however that coverage ased estimates would suggest that the deletion would be supported. We emphasize that the deletions are parsed from `-lc` and `-rc` such that the order of the arguments for both parameters correspond to one deletion (*e.g.* a chrM:6073-14000 deletion was not considered since 6073 was first in the `-lc` comma-separated string but 14000 was second in the `-rc` string). Thus, a parameterization of `-lc 6073,6073 -rc 13095,14000` would be required to compute both of the chrM:6073-13095 and chrM:6073-14000 heteroplasmies.  
 
-### Authors
-- Caleb Lareau
+## Other notes
+
+### Deletion spanning the dloop
+- During our evaluation and benchmarking of the `mgatk-del`, we examined whether our workflow could detect deletions that span the ends of the mtDNA reference contig (in the d-loop). Indeed, we were sensitive to detect this junction and verified that the standard workflow could be applied. 
+
+<img width="889" alt="span-0" src="https://user-images.githubusercontent.com/16229089/181934598-265e8b8d-bcaa-42f4-bae6-e1d58f3b8c39.png">
+
+Shown are the results of the simulated `del15000-1000` mapped to the default hg38 genome and then quantified with mgatk-del. The red bars represent the abundance of clipped reads at the simulated deletion junctions, verifying that our deletion method would identify the junctions. 
+
+Thus, while we expect most deletions to occur between the origins of replication (Oh and Ol), we anticipate that `mgatk-del` can accurately identify and quantify deletions wherever they may occur. 
+
+### Should I use the clipped or the coverage heteroplasmy estimates in my final analysis? 
+
+Our simulations show that certain deletions may have different properties when using these estimators. However, there are two major considerations: precision near 0% and absolute accuracy in terms of the fraction of deleted molecules. For 3 deletions, we show these simulated properties here:   
+
+<img width="1187" alt="Screen Shot 2022-07-30 at 10 24 27 AM" src="https://user-images.githubusercontent.com/16229089/181934772-a7da8138-31ea-4992-9417-fc547e5c2aff.png">
+
+Based on these simulations and our other analyses, we currently recommend the following:
+
+- If you are interested in studying low deletion heteroplasmy (e.g. purifying selection or alleles near 0), we recommend the clip-based heteroplasmy metric. 
+- If you are interested in the most accurate quantification metrics at a range of values (e.g. fraction of deleted molecules in a cybrid experiment), we generally recommend the coverage-based heteroplasmy estimate as we find it to work off the shelf most consistently (i.e. lowest mean absolute error, typically, and at lower coverages, as shown above).
+- Finally, we note that our [simulation framework](https://github.com/caleblareau/pearson_syndrome/tree/master/mtDNA_deletion_sims) provides a means for determining the error rate and the relative pros and cons of either estimate in a deletion, sequencing chemistry-specific manner. 
+
+
+## Authors
+- [Caleb Lareau](mailto:clareau@stanford.edu)
 - Jeffrey Verboon
 - Kopal Garg
 
