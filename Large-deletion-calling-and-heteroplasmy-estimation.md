@@ -122,6 +122,34 @@ Again, we see that each line is a unique cell/deletion combination with all appr
 
 Here, we verify that the heteroplasmy is identically zero for all cells for the `del6000-14000`, which is expected as these positions had no evidence of contributing to a deletion from the analyses upstream (we note however that coverage ased estimates would suggest that the deletion would be supported. We emphasize that the deletions are parsed from `-lc` and `-rc` such that the order of the arguments for both parameters correspond to one deletion (*e.g.* a chrM:6073-14000 deletion was not considered since 6073 was first in the `-lc` comma-separated string but 14000 was second in the `-rc` string). Thus, a parameterization of `-lc 6073,6073 -rc 13095,14000` would be required to compute both of the chrM:6073-13095 and chrM:6073-14000 heteroplasmies.  
 
+## Coverage-based deletion calling
+
+In certain settings, 
+- If you have many (i.e. >20,000 cells) per experiment that you want to call deletion heteroplasmy.
+- You have full confidence in the exact breakpoints (e.g. from `mgatk-del-find` or a similar setting)
+- You are more interested in the relative heteroplasmy rather than if it's identically zero, especially in low-coverage samples. 
+
+If your experiment doesn't satisfy these, we recommend running the `mgatk-del` pipeline as instructed above. With these caveats in mind, here's how we recommend most efficiently quantifying deletion heteroplasmy in single-cells. First, process your sample with the standard `mgatk tenx` workflow that will produce a variety of plaintext and binarized `.rds` files that summarize the per-base, per-cell coverage. Next, utilize this function in `R` to estimate the coverage-based heteroplasmy: 
+
+```
+library(SummarizedExperiment)
+library(Matrix)
+
+estimate_coverage_heteroplasmy <- function(coord1, coord2, mat){
+  idx <- 1:dim(mat)[1]
+  in_del_boo <- (coord1 <= idx & coord2 >= idx)
+  in_del <- colSums(mat[in_del_boo,])/sum(in_del_boo)
+  out_del <- colSums(mat[!in_del_boo,])/sum(!in_del_boo)
+  x <- in_del/out_del
+  ifelse(x >1, 0, 1-x ) *100
+}
+se1 <- readRDS("sample_mgatk.rds")
+het1 <- estimate_coverage_heteroplasmy(6073,13095, assays(se1)[["coverage"]])
+summary(het1)
+```
+
+Here, `het1` will be a vector of heteroplasmy (between 0 and 100%) inferred using the ratio of bases within the called deletion (e.g. `chrM:6073-13095` in this example) compared to outside the region. One other note: we have not benchmarked this approach without prior alignment to a hard-[masked reference genome](https://github.com/caleblareau/mgatk/wiki/Increasing-coverage-from-10x-processing), so be sure that your input into the mgatk workflow has accounted for NUMTs!  
+
 ## Other notes
 
 ### Deletion spanning the dloop
