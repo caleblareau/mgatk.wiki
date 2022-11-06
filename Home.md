@@ -17,6 +17,9 @@ The pages off to the side describe documentation and workflows for 1) genotyping
 - [Downstream analyses in R](https://github.com/caleblareau/mgatk/wiki/Finding-subclonal-variants)
 - [Trouble shooting common errors](https://github.com/caleblareau/mgatk/wiki/Common-errors)
 
+## Large mtDNA deletions
+- [Vignette of large mtDNA deletions](https://github.com/caleblareau/mgatk/wiki/Large-deletion-calling-and-heteroplasmy-estimation)
+
 ## Non-essential musings
 - [Thinking about circular mtDNA references](https://github.com/caleblareau/mgatk/wiki/Circular-mtDNA)
 <br>
