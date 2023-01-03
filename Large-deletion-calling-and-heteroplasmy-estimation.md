@@ -6,6 +6,8 @@ This page describes the additional modules dedicated to detecting and quantifyin
 
 We note that we've explicitly validated this tool using mtscATAC-seq data from patients with KSS, CPEO, and Pearson Syndrome, where all deletions occur between Oh and OL. However, through simulated data, we verified that deletion junctions spanning the ends of the reference genome can also be detected using this workflow and quantified with no issues. 
 
+<br>
+
 ## Step 1. Detect deletions in bulk .bam file
 
 The first step is to identify deletions. The `mgatk-del-find` executable takes in a `.bam` file (presumably containing many single-cells for a single-cell assay) and returns the most likely positions that are participating in a deletion. An example of this functionality is available in `tests` from this repository. Execute the command like so:
@@ -156,7 +158,9 @@ Here, `het1` will be a vector of heteroplasmy (between 0 and 100%) inferred usin
 
 Our simulations show that certain deletions may have different properties when using these estimators. However, there are three major considerations: precision near 0%, sensitivity near 0%, and absolute accuracy in terms of the fraction of deleted molecules. For 3 deletions, we show these simulated properties here:   
 
-### Simulations comparing 
+<br>
+
+### Simulations comparing coverage and clipped-based heteroplasmy estimation
 
 Reproduced from the original report of the mgatk-del tool, we note the performance of these different methods of heteroplasmy estimation for 3 deletions derived from individuals with Pearson Syndrome:
 
