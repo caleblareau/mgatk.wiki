@@ -1,6 +1,6 @@
 # Overview
 
-This page describes the additional modules dedicated to detecting and quantifying mtDNA deletions from sequencing data. We've most thoroughly evaluated our computational approach using the mscATAC-seq approach, but the general approach can be applied in other settings, such as exome sequencing data. Overall, three main execution steps are required: 1) deletion detection (mgatk-del `find); 2) single-cell genotyping (using the `mtscATAC-seq -> mgatk` workflow; and 3) quantification of deletion heteroplasmy in single cells. Here's a graphical overview of this workflow:
+This page describes the additional modules dedicated to detecting and quantifying mtDNA deletions from sequencing data. We've most thoroughly evaluated our computational approach using the mscATAC-seq approach, but the general approach can be applied in other settings, such as exome sequencing data. Overall, three main execution steps are required: 1) deletion detection (mgatk-del `find`); 2) single-cell genotyping (using the `mtscATAC-seq | mgatk` workflow; and 3) quantification of deletion heteroplasmy in single cells. Here's a graphical overview of this workflow:
 
 <img width="994" alt="Graphical overview of mgatk-del workflow" src="https://user-images.githubusercontent.com/16229089/210287345-50568017-914c-45f0-8291-e3e87188879c.png">
 
