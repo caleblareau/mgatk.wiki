@@ -152,7 +152,26 @@ het1 <- estimate_coverage_heteroplasmy(6073,13095, assays(se1)[["coverage"]])
 summary(het1)
 ```
 
-Here, `het1` will be a vector of heteroplasmy (between 0 and 100%) inferred using the ratio of bases within the called deletion (e.g. `chrM:6073-13095` in this example) compared to outside the region. One other note: we have not benchmarked this approach without prior alignment to a hard-[masked reference genome](https://github.com/caleblareau/mgatk/wiki/Increasing-coverage-from-10x-processing), so be sure that your input into the mgatk workflow has accounted for NUMTs-- the expectation is that the coverage results will be errant without properly accounting for multi-mapping reads in these data.   
+Here, `het1` will be a vector of heteroplasmy (between 0 and 100%) inferred using the ratio of bases within the called deletion (e.g. `chrM:6073-13095` in this example) compared to outside the region. One other note: we have not benchmarked this approach without prior alignment to a hard-[masked reference genome](https://github.com/caleblareau/mgatk/wiki/Increasing-coverage-from-10x-processing), so be sure that your input into the mgatk workflow has accounted for NUMTs-- the expectation is that the coverage results will be errant without properly accounting for multi-mapping reads in these data.  
+
+Our simulations show that certain deletions may have different properties when using these estimators. However, there are three major considerations: precision near 0%, sensitivity near 0%, and absolute accuracy in terms of the fraction of deleted molecules. For 3 deletions, we show these simulated properties here:   
+
+### Simulations comparing 
+
+Reproduced from the original report of the mgatk-del tool, we note the performance of these different methods of heteroplasmy estimation for 3 deletions derived from individuals with Pearson Syndrome:
+
+<img width="1234" alt="Additional performance metrics for clipped and coverage heteroplasmy" src="https://user-images.githubusercontent.com/16229089/210287684-3ff6f78a-2ffa-45a1-aa06-c14757fd364a.png">
+
+Based on these simulations and our other analyses, we currently recommend the following:
+
+- If you are interested in studying low deletion heteroplasmy (e.g. purifying selection or alleles near 0) and want to minimize the possibility of false positive heteroplasmy, we recommend the clip-based heteroplasmy metric. However, if you are okay with some false positives and want the most sensitive measure, particularly at low coverages (<20x), a coverage-based estimator is a reasonable approach. 
+- If you are interested in the most accurate quantification metrics at a range of values (e.g. fraction of deleted molecules in a cybrid experiment), we generally recommend the coverage-based heteroplasmy estimate as we find it to work off the shelf most consistently (i.e. lowest mean absolute error, typically, and at lower coverages, as shown above).
+- If you have to process lots of cells within an experiment (i.e. >20,000 cells), the coverage-based estimation is more computationally efficient. 
+
+We note that one can utilize our published [simulation framework](https://github.com/caleblareau/pearson_syndrome/tree/master/mtDNA_deletion_sims) to explicitly model your scenario (which deletion; sequencing chemistry read lengths) to explicitly quantify pros and cons of either method for heteroplasmy estimation.
+ 
+
+<br>
 
 ## Other notes
 
@@ -165,18 +184,7 @@ Shown are the results of the simulated `del15000-1000` mapped to the default hg3
 
 Thus, while we expect most deletions to occur between the origins of replication (Oh and Ol), we anticipate that `mgatk-del` can accurately identify and quantify deletions wherever they may occur. 
 
-### Should I use the clipped or the coverage heteroplasmy estimates in my final analysis? 
-
-Our simulations show that certain deletions may have different properties when using these estimators. However, there are two major considerations: precision near 0% and absolute accuracy in terms of the fraction of deleted molecules. For 3 deletions, we show these simulated properties here:   
-
-<img width="1187" alt="additional coverage estimation" src="https://user-images.githubusercontent.com/16229089/181934772-a7da8138-31ea-4992-9417-fc547e5c2aff.png">
-
-Based on these simulations and our other analyses, we currently recommend the following:
-
-- If you are interested in studying low deletion heteroplasmy (e.g. purifying selection or alleles near 0), we recommend the clip-based heteroplasmy metric. 
-- If you are interested in the most accurate quantification metrics at a range of values (e.g. fraction of deleted molecules in a cybrid experiment), we generally recommend the coverage-based heteroplasmy estimate as we find it to work off the shelf most consistently (i.e. lowest mean absolute error, typically, and at lower coverages, as shown above).
-- Finally, we note that our [simulation framework](https://github.com/caleblareau/pearson_syndrome/tree/master/mtDNA_deletion_sims) provides a means for determining the error rate and the relative pros and cons of either estimate in a deletion, sequencing chemistry-specific manner. 
-
+<br>
 
 ## Authors
 - [Caleb Lareau](mailto:clareau@stanford.edu)
