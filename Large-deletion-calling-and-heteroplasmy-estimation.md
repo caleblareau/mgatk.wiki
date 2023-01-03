@@ -1,8 +1,10 @@
 # Overview
 
-This page describes the additional modules dedicated to detecting and quantifying mtDNA deletions from sequencing data. We've most thoroughly evaluated our computational approach using the mscATAC-seq approach, but the general approach can be applied in other settings, such as exome sequencing data. Overall, three main execution steps are required: 1) deletion detection; 2) single-cell preparation (optional but suggested); 3) quantification of deletion heteroplasmy.
+This page describes the additional modules dedicated to detecting and quantifying mtDNA deletions from sequencing data. We've most thoroughly evaluated our computational approach using the mscATAC-seq approach, but the general approach can be applied in other settings, such as exome sequencing data. Overall, three main execution steps are required: 1) deletion detection (mgatk-del `find); 2) single-cell genotyping (using the `mtscATAC-seq -> mgatk` workflow; and 3) quantification of deletion heteroplasmy in single cells. Here's a graphical overview of this workflow:
 
-We note that we've explicitly validated this tool using mtscATAC-seq data from patients with KSS, CPEO, and Pearson Syndrome, where all deletions occur between Oh and OL. However, through simulated data, we verified that deletion junctions spanning the ends of the reference genome can also be detected and quantified with no issues. 
+<img width="994" alt="Graphical overview of mgatk-del workflow" src="https://user-images.githubusercontent.com/16229089/210287345-50568017-914c-45f0-8291-e3e87188879c.png">
+
+We note that we've explicitly validated this tool using mtscATAC-seq data from patients with KSS, CPEO, and Pearson Syndrome, where all deletions occur between Oh and OL. However, through simulated data, we verified that deletion junctions spanning the ends of the reference genome can also be detected using this workflow and quantified with no issues. 
 
 ## Step 1. Detect deletions in bulk .bam file
 
@@ -124,12 +126,14 @@ Here, we verify that the heteroplasmy is identically zero for all cells for the 
 
 ## Coverage-based deletion calling
 
-In certain settings, 
-- If you have many (i.e. >20,000 cells) per experiment that you want to call deletion heteroplasmy.
-- You have full confidence in the exact breakpoints (e.g. from `mgatk-del-find` or a similar setting)
-- You are more interested in the relative heteroplasmy rather than if it's identically zero, especially in low-coverage samples. 
+In the original development of `mgatk-del`, we advocate for a clipped-read-based means of estimating deletion heteroplasmy. However, after feedback from various individuals, we note that there are a few scenarios where it may be advantageous to estimate deletion heteroplasmy using a coverage-based estimation
 
-If your experiment doesn't satisfy these, we recommend running the `mgatk-del` pipeline as instructed above. With these caveats in mind, here's how we recommend most efficiently quantifying deletion heteroplasmy in single-cells. First, process your sample with the standard `mgatk tenx` workflow that will produce a variety of plaintext and binarized `.rds` files that summarize the per-base, per-cell coverage. Next, utilize this function in `R` to estimate the coverage-based heteroplasmy: 
+Here are settings where computing a coverage-based heteroplasmy may be advantageous compared to a clipped read version:
+- If you have many (i.e. >20,000 cells) per experiment that deletion heteroplasmy should be quantified
+- You have full confidence in the exact breakpoints (e.g. from `mgatk-del-find` or a similar workflow)
+- You are more interested in the relative heteroplasmy of cells rather than if it's identically zero, especially in low-coverage (i.e. <20x coverage / cell). 
+
+If your experiment doesn't satisfy one or more of these criteria, we recommend running the `mgatk-del` pipeline as instructed above utilizing clipped reads. With these caveats in mind, here's how we recommend most efficiently quantifying deletion heteroplasmy in single-cells. First, process your sample with the standard `mgatk tenx` workflow that will produce a variety of plaintext and binarized `.rds` files that summarize the per-base, per-cell coverage. Next, utilize this function in `R` to estimate the coverage-based heteroplasmy: 
 
 ```
 library(SummarizedExperiment)
@@ -148,7 +152,7 @@ het1 <- estimate_coverage_heteroplasmy(6073,13095, assays(se1)[["coverage"]])
 summary(het1)
 ```
 
-Here, `het1` will be a vector of heteroplasmy (between 0 and 100%) inferred using the ratio of bases within the called deletion (e.g. `chrM:6073-13095` in this example) compared to outside the region. One other note: we have not benchmarked this approach without prior alignment to a hard-[masked reference genome](https://github.com/caleblareau/mgatk/wiki/Increasing-coverage-from-10x-processing), so be sure that your input into the mgatk workflow has accounted for NUMTs!  
+Here, `het1` will be a vector of heteroplasmy (between 0 and 100%) inferred using the ratio of bases within the called deletion (e.g. `chrM:6073-13095` in this example) compared to outside the region. One other note: we have not benchmarked this approach without prior alignment to a hard-[masked reference genome](https://github.com/caleblareau/mgatk/wiki/Increasing-coverage-from-10x-processing), so be sure that your input into the mgatk workflow has accounted for NUMTs-- the expectation is that the coverage results will be errant without properly accounting for multi-mapping reads in these data.   
 
 ## Other notes
 
@@ -165,7 +169,7 @@ Thus, while we expect most deletions to occur between the origins of replication
 
 Our simulations show that certain deletions may have different properties when using these estimators. However, there are two major considerations: precision near 0% and absolute accuracy in terms of the fraction of deleted molecules. For 3 deletions, we show these simulated properties here:   
 
-<img width="1187" alt="Screen Shot 2022-07-30 at 10 24 27 AM" src="https://user-images.githubusercontent.com/16229089/181934772-a7da8138-31ea-4992-9417-fc547e5c2aff.png">
+<img width="1187" alt="additional coverage estimation" src="https://user-images.githubusercontent.com/16229089/181934772-a7da8138-31ea-4992-9417-fc547e5c2aff.png">
 
 Based on these simulations and our other analyses, we currently recommend the following:
 
