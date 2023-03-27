@@ -160,7 +160,7 @@ Our simulations show that certain deletions may have different properties when u
 
 <br>
 
-### Simulations comparing coverage and clipped-based heteroplasmy estimation
+## Simulations comparing coverage and clipped-based heteroplasmy estimation
 
 Reproduced from the original report of the mgatk-del tool, we note the performance of these different methods of heteroplasmy estimation for 3 deletions derived from individuals with Pearson Syndrome:
 
@@ -179,7 +179,7 @@ We note that one can utilize our published [simulation framework](https://github
 
 ## Other notes
 
-### Deletion spanning the dloop
+### Deletion spanning the d-loop
 - During our evaluation and benchmarking of the `mgatk-del`, we examined whether our workflow could detect deletions that span the ends of the mtDNA reference contig (in the d-loop). Indeed, we were sensitive to detect this junction and verified that the standard workflow could be applied. 
 
 <img width="889" alt="span-0" src="https://user-images.githubusercontent.com/16229089/181934598-265e8b8d-bcaa-42f4-bae6-e1d58f3b8c39.png">
@@ -187,9 +187,5 @@ We note that one can utilize our published [simulation framework](https://github
 Shown are the results of the simulated `del15000-1000` mapped to the default hg38 genome and then quantified with mgatk-del. The red bars represent the abundance of clipped reads at the simulated deletion junctions, verifying that our deletion method would identify the junctions. 
 
 Thus, while we expect most deletions to occur between the origins of replication (Oh and Ol), we anticipate that `mgatk-del` can accurately identify and quantify deletions wherever they may occur. 
-
-<br>
-
-## Questions? Feedback? [Raise an issue here](https://github.com/caleblareau/mgatk/issues).
 
 <br>
