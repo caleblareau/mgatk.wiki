@@ -190,9 +190,6 @@ Thus, while we expect most deletions to occur between the origins of replication
 
 <br>
 
-## Authors
-- [Caleb Lareau](mailto:clareau@stanford.edu)
-- Jeffrey Verboon
-- Kopal Garg
+## Questions? Feedback? [Raise an issue here](https://github.com/caleblareau/mgatk/issues).
 
 <br>
