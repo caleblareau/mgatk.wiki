@@ -45,6 +45,8 @@ pip3 install --upgrade pip
 
 In addition the python `mgatk` package, the following `R` packages `GenomicRanges`, `data.table`, `SummarizedExperiment`, and `Matrix`. **Note:** if you specify the flag `--skip-R`, you can avoid the internal `R` execution but will have plain text enumerations of the mitochondrial genetic data. 
 
-We utilize Picard tools for PCR duplicate removal. Thus, `java` is by default a required dependency. While not recommended, you can avoid this dependency by throwing the `--keep-duplicates` flag, which will circumvent the `java` call (but retain likely PCR duplicates, which we've found decreases the interpretability of variants by introducing additional false positives).  
+PCR duplicate removal is performed by [`bam-dedup`](https://pypi.org/project/bam-dedup/), a pure-Python dependency that is installed automatically with `mgatk`. There is **no longer a `java` requirement** (older versions of mgatk shelled out to Picard `MarkDuplicates`). While not recommended, you can skip duplicate removal entirely with the `--keep-duplicates` flag (but this retains likely PCR duplicates, which we've found decreases the interpretability of variants by introducing additional false positives).
+
+> **Note:** the `--max-javamem`/`-jm` flag is deprecated and now a no-op. It is still accepted so that existing scripts do not break, but it does nothing since duplicate removal no longer runs on a JVM.
 
 <br><br>
